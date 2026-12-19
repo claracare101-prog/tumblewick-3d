@@ -1,0 +1,28 @@
+name: triposr
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  char:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [biscuit, piotr, bea, moose, nanny, finn, rosa, mayor]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: deps
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers==4.49.0" trimesh scikit-image einops omegaconf huggingface_hub pillow numpy
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR
+      - name: generate
+        run: python run_triposr.py ${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glb-${{ matrix.name }}
+          path: out/

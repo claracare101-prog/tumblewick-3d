@@ -43,7 +43,7 @@ t = time.time()
 with torch.no_grad():
     codes = model([canvas], device="cpu")
     print("codes", round(time.time() - t), "s", flush=True)
-    meshes = model.extract_mesh(codes, True, resolution=320)
+    meshes = model.extract_mesh(codes, True, resolution=320, threshold=50.0)
 mesh = meshes[0]
 out = f"out/{name}-triposr.glb"
 mesh.export(out)

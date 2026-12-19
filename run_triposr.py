@@ -12,8 +12,8 @@ shim = types.ModuleType("torchmcubes")
 def marching_cubes(vol, thr):
     v, f, _, _ = measure.marching_cubes(
         vol.detach().cpu().numpy().astype(np.float64), level=float(thr))
-    return (torch.from_numpy(np.asarray(v, dtype=np.float32)),
-            torch.from_numpy(np.asarray(f, dtype=np.int64)))
+    return (torch.from_numpy(np.ascontiguousarray(v, dtype=np.float32)),
+            torch.from_numpy(np.ascontiguousarray(f, dtype=np.int64)))
 shim.marching_cubes = marching_cubes
 sys.modules["torchmcubes"] = shim
 sys.path.insert(0, "TripoSR")
